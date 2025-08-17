@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate LED Scroller</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto+Mono:wght@400;700&family=Press+Start+2P&family=Iceland&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-animation"></div>
+    <div class="particles"></div>
+    <div class="audio-visualizer hidden" id="visualizer"></div>
+    
+    <div class="container">
+        <header>
+            <h1>ULTIMATE LED SCROLLER</h1>
+            <p class="subtitle">Create stunning animated text displays with advanced effects</p>
+        </header>
+
+        <div class="led-display" id="ledDisplay">
+            <div class="led-screen-effect"></div>
+            <div class="led-border"></div>
+            <div class="scrolling-text hidden" id="scrollingText"></div>
+            <div class="reflection hidden" id="textReflection"></div>
+        </div>
+
+        <div class="control-panel">
+            <!-- Main Controls -->
+            <div class="control-section">
+                <div class="input-group">
+                    <textarea id="textInput" placeholder="Enter your text here..." rows="3"></textarea>
+                    <div class="button-group">
+                        <button class="btn btn-primary" id="startBtn">START</button>
+                        <button class="btn btn-secondary" id="playPauseBtn" disabled>⏸️ PAUSE</button>
+                        <button class="btn btn-danger" id="stopBtn">⏹️ STOP</button>
+                        <button class="btn btn-special" id="fullscreenBtn">🔳 FULLSCREEN</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Text Appearance -->
+            <div class="control-section">
+                <h3>Text Appearance</h3>
+                <div class="controls-grid">
+                    <div class="control-group">
+                        <label class="control-label">Font</label>
+                        <select id="fontSelect" class="font-select">
+                            <option value="'Orbitron', monospace">Orbitron</option>
+                            <option value="'Roboto Mono', monospace">Roboto Mono</option>
+                            <option value="'Press Start 2P', monospace">Press Start</option>
+                            <option value="'Iceland', monospace">Iceland</option>
+                            <option value="'Courier New', monospace">Courier New</option>
+                        </select>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label class="control-label">Text Case</label>
+                        <select id="textCaseSelect" class="font-select">
+                            <option value="uppercase">UPPERCASE</option>
+                            <option value="lowercase">lowercase</option>
+                            <option value="capitalize">Capitalize</option>
+                            <option value="normal">Normal</option>
+                        </select>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label class="control-label">Character Spacing</label>
+                        <input type="range" class="slider" id="letterSpacingSlider" min="0" max="20" value="3">
+                        <span id="letterSpacingValue">3px</span>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label class="control-label">Line Height</label>
+                        <input type="range" class="slider" id="lineHeightSlider" min="0.8" max="2" step="0.1" value="1.2">
+                        <span id="lineHeightValue">1.2</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Color & Effects -->
+            <div class="control-section">
+                <h3>Color & Effects</h3>
+                <div class="controls-grid">
+                    <div class="control-group">
+                        <label class="control-label">Text Color</label>
+                        <input type="color" id="colorPicker" value="#00ff00">
+                    </div>
+                    
+                    <div class="control-group">
+                        <label class="control-label">Outline</label>
+                        <input type="color" id="outlineColorPicker" value="#000000">
+                        <input type="range" class="slider" id="outlineWidthSlider" min="0" max="10" value="0">
+                        <span id="outlineWidthValue">0px</span>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label class="control-label">Text Shadow</label>
+                        <input type="color" id="shadowColorPicker" value="#00ff00">
+                        <div class="slider-group">
+                            <span>Blur:</span>
+                            <input type="range" class="slider" id="shadowBlurSlider" min="0" max="20" value="10">
+                            <span id="shadowBlurValue">10px</span>
+                        </div>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label class="control-label">Reflection</label>
+                        <input type="range" class="slider" id="reflectionSlider" min="0" max="100" value="0">
+                        <span id="reflectionValue">0%</span>
+                    </div>
+                </div>
+                
+                <div class="preset-colors">
+                    <div class="color-preset active" style="background: #00ff00;" data-color="#00ff00" title="Matrix Green"></div>
+                    <div class="color-preset" style="background: #ff0000;" data-color="#ff0000" title="Red"></div>
+                    <div class="color-preset" style="background: #0099ff;" data-color="#0099ff" title="Blue"></div>
+                    <div class="color-preset" style="background: #ffff00;" data-color="#ffff00" title="Yellow"></div>
+                    <div class="color-preset" style="background: #ff6600;" data-color="#ff6600" title="Orange"></div>
+                    <div class="color-preset" style="background: #ff00ff;" data-color="#ff00ff" title="Magenta"></div>
+                    <div class="color-preset" style="background: #00ffff;" data-color="#00ffff" title="Cyan"></div>
+                    <div class="color-preset" style="background: #ffffff;" data-color="#ffffff" title="White"></div>
+                    <div class="color-preset" style="background: linear-gradient(45deg, #ff0000, #00ff00, #0000ff);" data-color="rainbow" title="Rainbow"></div>
+                </div>
+            </div>
+
+            <!-- Animation Controls -->
+            <div class="control-section">
+                <h3>Animation</h3>
+                <div class="controls-grid">
+                    <div class="control-group">
+                        <label class="control-label">Direction</label>
+                        <select id="directionSelect" class="font-select">
+                            <option value="left">Left</option>
+                            <option value="right">Right</option>
+                            <option value="up">Up</option>
+                            <option value="down">Down</option>
+                            <option value="bounce">Bounce</option>
+                            <option value="alternate">Alternate</option>
+                        </select>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label class="control-label">Speed</label>
+                        <input type="range" class="slider" id="speedSlider" min="1" max="20" value="5">
+                        <span id="speedValue">5</span>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label class="control-label">Easing</label>
+                        <select id="easingSelect" class="font-select">
+                            <option value="linear">Linear</option>
+                            <option value="ease">Ease</option>
+                            <option value="ease-in">Ease In</option>
+                            <option value="ease-out">Ease Out</option>
+                            <option value="ease-in-out">Ease In Out</option>
+                            <option value="cubic-bezier(0.68, -0.55, 0.27, 1.55)">Elastic</option>
+                        </select>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label class="control-label">Delay</label>
+                        <input type="range" class="slider" id="delaySlider" min="0" max="5" step="0.5" value="0">
+                        <span id="delayValue">0s</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Background & Display -->
+            <div class="control-section">
+                <h3>Background & Display</h3>
+                <div class="controls-grid">
+                    <div class="control-group">
+                        <label class="control-label">Background</label>
+                        <select id="backgroundSelect" class="font-select">
+                            <option value="matrix">Matrix</option>
+                            <option value="circuit">Circuit</option>
+                            <option value="stars">Stars</option>
+                            <option value="waves">Waves</option>
+                            <option value="grid">Grid</option>
+                            <option value="solid">Solid Color</option>
+                            <option value="custom">Custom Image</option>
+                        </select>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label class="control-label">BG Color</label>
+                        <input type="color" id="bgColorPicker" value="#000000">
+                    </div>
+                    
+                    <div class="control-group">
+                        <label class="control-label">Frame Style</label>
+                        <select id="frameSelect" class="font-select">
+                            <option value="none">None</option>
+                            <option value="led">LED Border</option>
+                            <option value="neon">Neon Frame</option>
+                            <option value="metal">Metal Frame</option>
+                            <option value="glass">Glass Panel</option>
+                        </select>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label class="control-label">Corner Lights</label>
+                        <input type="checkbox" id="cornerLightsToggle" checked>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Audio Reactivity -->
+            <div class="control-section">
+                <h3>Audio Reactivity</h3>
+                <div class="controls-grid">
+                    <div class="control-group">
+                        <label class="control-label">Audio Input</label>
+                        <select id="audioSourceSelect" class="font-select">
+                            <option value="none">None</option>
+                            <option value="mic">Microphone</option>
+                            <option value="file">Audio File</option>
+                        </select>
+                        <input type="file" id="audioFileInput" accept="audio/*" class="hidden">
+                    </div>
+                    
+                    <div class="control-group">
+                        <label class="control-label">Sensitivity</label>
+                        <input type="range" class="slider" id="sensitivitySlider" min="0" max="200" value="100">
+                        <span id="sensitivityValue">100%</span>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label class="control-label">React To</label>
+                        <select id="reactToSelect" class="font-select">
+                            <option value="brightness">Brightness</option>
+                            <option value="size">Size</option>
+                            <option value="color">Color</option>
+                            <option value="blur">Blur</option>
+                        </select>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label class="control-label">Intensity</label>
+                        <input type="range" class="slider" id="intensitySlider" min="0" max="100" value="50">
+                        <span id="intensityValue">50%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Export & Share -->
+            <div class="control-section">
+                <h3>Export & Share</h3>
+                <div class="controls-grid">
+                    <div class="control-group">
+                        <button class="btn btn-export" id="captureBtn">📷 CAPTURE IMAGE</button>
+                    </div>
+                    
+                    <div class="control-group">
+                        <button class="btn btn-export" id="recordBtn">🎥 RECORD VIDEO</button>
+                    </div>
+                    
+                    <div class="control-group">
+                        <button class="btn btn-export" id="shareBtn">↗️ SHARE</button>
+                    </div>
+                    
+                    <div class="control-group">
+                        <button class="btn btn-export" id="presetBtn">💾 SAVE PRESET</button>
+                        <button class="btn btn-export" id="loadPresetBtn">📂 LOAD PRESET</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Status & Info -->
+            <div class="status-section">
+                <div class="status-indicator">
+                    <div class="status-dot" id="statusDot"></div>
+                    <span id="statusText">Ready to scroll</span>
+                </div>
+                
+                <div class="keyboard-shortcuts">
+                    <h4>Keyboard Shortcuts:</h4>
+                    <span>SPACE: Play/Pause | ENTER: Start | ESC: Stop | F: Fullscreen</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fullscreen Mode -->
+    <div class="fullscreen-mode hidden" id="fullscreenMode">
+        <div class="fullscreen-bg"></div>
+        <div class="fullscreen-display">
+            <div class="scrolling-text-fullscreen hidden" id="scrollingTextFullscreen"></div>
+            <div class="fullscreen-reflection hidden" id="fullscreenReflection"></div>
+        </div>
+        <div class="fullscreen-controls">
+            <div class="fs-btn" id="fsPlayPauseBtn">⏸️</div>
+            <div class="fs-btn" id="fsExitBtn">✕</div>
+        </div>
+    </div>
+
+    <!-- Hidden canvas for exports -->
+    <canvas id="exportCanvas" class="hidden"></canvas>
+
+    <script src="https://cdn.jsdelivr.net/npm/recordrtc@5.6.2/RecordRTC.min.js"></script>
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
